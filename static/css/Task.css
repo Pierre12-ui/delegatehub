@@ -1,0 +1,129 @@
+ .right-side-content{
+    padding: 20px 80px;
+    width: 100%;
+  }
+
+ .right-content-header{
+    overflow: hidden;
+ }
+ .right-content-title{
+    float: left;
+    margin: 20px 0;
+ }
+ .right-content-btn{
+    float: right;
+    width: 180px;
+    height: 35px;
+    margin: 20px 0;
+    color: #fff;
+    background-color: var(--blue-color);
+    border: 1px solid #ddd;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 15px;
+ }
+ .right-content-btn .icon{
+    margin-right: 15px;
+  }
+  .general-statistics{
+   overflow: hidden;
+  }
+  .general-statistics-item{
+    float:left;
+    width: 24%;
+    height: 170px;
+    margin-right: 8px;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 12px;
+    color: var(--text-primary);
+  }
+  .general-statistics-item .icon{
+    margin-left: 2px;
+  }
+  .general-statistics-item h4,.general-statistics-item h2{
+    margin-bottom: 10px;
+  }
+  .calendar-container{
+    margin-top: 40px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: var(--shadow-effect);
+  }
+  .calendar-header{
+    display: flex;
+    align-items: center; 
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+ 
+  .calendar-header button{
+    padding: 5px ;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    color: var(--text-secondary);
+    border-radius: 5px;
+    background-color: var(--bg-color);
+  }
+  .calendar{
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .calendar th{
+     background-color: var(--bg-color);
+     padding: 10px;
+  }
+  .calendar td{
+    border: 1px solid #ddd;
+    height: 90px;
+    vertical-align: top;
+    padding: 5px;
+  }
+  .calendar td:hover{
+    background-color: var(--bg-color);
+  }
+  .task{
+    display: block;
+    width:fit-content;
+    background-color: var(--bg-color);
+    color: var(--blue-color);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+  .reports{
+    overflow: hidden;
+    width: 100%;
+    margin-top: 80px;
+  }
+  .visit-reports, .task-reports{
+     float: left;
+     width: 47%;
+     border: 1px solid #ddd;
+     background-color: #fff;
+     padding: 10px;
+     border-radius: 10px;
+     
+  }
+  .visit-reports h2 , .task-reports h2{
+      margin-bottom: 15px;
+  }
+  .visit-reports{
+    margin-right: 50px;
+  }
+  .visit-reports table ,.task-reports table{
+    border-collapse: collapse;
+    
+  }
+  .visit-reports table tr,.visit-reports table th ,
+  .visit-reports table td ,.task-reports table tr,.task-reports table th,
+  .task-reports table td{
+    height: 50px;   
+    padding: 5px;
+  }
+ .visit-reports table tr:hover , .task-reports table tr:hover{
+    background-color: var(--bg-color);
+ }

@@ -1,0 +1,86 @@
+{% load static  %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Varela+Round&display=swap" rel="stylesheet">
+    <!-- css files-->
+     <link rel="stylesheet" href="{% static 'assets/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/loginStyle.css' %}">
+    <title>DelegateHub - Login </title>
+</head>
+<body>
+    <div class="container">
+            <div class="left-content">
+                <header class="logo-header">
+                <div class="logo">
+                   <i class="icon fa fa-briefcase " ></i>
+                   <h2 class="login-title">DelegateHub</h2>
+                </div><!--./logo-->
+                </header>
+                <main class="login-main">
+                <h2 class="welcome-message">Welcome to DelegateHub</h2>
+                <p class="login-desc">Please log in to manage delegates,tasks,and client operations.</p>
+                <form id="loginForm" class="login-form" novalidate method="POST">
+                    {% csrf_token %}
+                  <div class="form-group">
+                    <label for="user-input" class="user-label">Username</label>
+                    <div class="input-style">
+                        <i class="icon fa fa-user-o fa-lg"></i>
+                        <input type="text" id="user-input" class="form-input" placeholder="Enter your username" aria-label="Enter your username" required name="fullname">
+                    </div><!--./input-style-->
+                 </div><!--./form-group-->
+                 <div class="form-group">
+                    <label for="user-password" class="password-label">Password</label>
+                    <div class="password-style">
+                        <i class="icon fa fa-lock fa-lg"></i>
+                       <input type="password" id="user-password" class="form-input" placeholder="Enter your password"aria-label="Enter your password" required name="password">
+                    </div><!--./password-style-->
+                    {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}" style="color: brown;" >{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                  </div><!--./form-group-->
+                
+                <fieldset class="role-selection">
+                    <legend class="role-legend">Select Role</legend>
+                    <div class="role-options">
+                    <input type="radio" name="role" id="admin" class="role-radio" value="admin" required>
+                    <label for="admin" class="role-label">
+                        <i class="icon fa-solid fa-user-shield fa-lg"></i>
+                        <span class="role-label-desc">Admin</span>  
+                    </label>
+                    <input type="radio" name="role" id="delegate" class="role-radio" value="delegate" required>
+                    <label for="delegate" class="role-label">
+                   <i class="icon fa fa-user-o fa-lg"></i>
+                    <span class="role-label-desc">Delegate</span> 
+                    </label>
+                  </div><!--./role-options-->
+                </fieldset><!--./role-selection-->
+                <div class="form-actions">
+                    <!-- <a href="#" class="forgot-password">Forgot password?</a> -->
+                   <button class="login-btn">Log In</button>
+                </div><!--./form-actions-->
+             </form>
+                <div class="signup-section">
+                    <p class="signup-desc">Don't have an account? 
+                    <a href="/" class="signup-link" target="_blank">Sign Up.</a>
+                    </p>
+                </div><!--./signup-section-->
+              </main>
+            </div><!--./left-content-->
+            <div class="right-content" role="presentation">
+                <div class="image-container">
+                    <img src="{% static 'image/photo.jpg' %}" alt="DelegateHub workspace illustration" loading="lazy">
+                    
+                </div>
+            </div><!--./right-content-->
+    </div><!--./container-->
+    <script src="js/login.js"></script>
+</body>
+</html>

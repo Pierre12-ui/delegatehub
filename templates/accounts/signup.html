@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Varela+Round&display=swap" rel="stylesheet">
+    <!-- css files-->
+    <link rel="stylesheet" href="{% static 'assets/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/signupStyle.css' %}">
+    <title>DelegateHub - Signup</title>
+</head>
+<body>
+    <div class="container">
+        <div class="content-container">
+            <div class="signup-head">
+                <h2 class="signup-title">create your account</h2>
+                <p class="signup-head-desc">Join our platform by selecting your role and filing out the details below.
+                    Administrators manage organization settings, while Delegates have focused access.
+                </p>
+            </div>
+            <main class="signup-main">
+                <form id="signupForm" class="sign-form" method="POST">
+                    {% csrf_token %} 
+                  <!-- <fieldset class="role-selection"> -->
+                    <!-- <legend class="role-legend">select your role</legend> -->
+                    <!-- <div class="role-options"> -->
+                        <!-- <input type="radio" name="role" id="delegate" class="role-radio" value="delegate" required> -->
+                       <!-- <label for="delegate" class="role-label"> -->
+                            <!-- <span class="role-label-desc">Delegate</span> -->
+                        <!-- </label> -->
+                        <!-- <input type="radio" name="role" id="admin" class="role-radio" value="admin" required>
+                        <label for="admin" class="role-label">
+                            <span class="role-label-desc">Admin</span>
+                        </label> -->
+                    <!-- </div>./role-options -->
+                  <!-- </fieldset> -->
+                  <div class="form-group">
+                     <label for="name" class="label">full name</label>
+                     <input type="text" id="name" class="user-name" placeholder="Enter Your Full Name" required  autocomplete="off" name="fullname">
+                  </div><!--./form-group-->
+                  <div class="form-group">
+                     <label for="email-input" class="label">email</label>
+                     <input type="email" id="email-input" class="email-field" placeholder="Enter Your Email"   autocomplete="off" name="email">
+                  </div><!--./form-group-->
+                  <div class="form-group">
+                    <label for="company-name" class="label">Company Name</label>
+                    <input type="text" id="company-name" placeholder="Write your company name" name="company_name">
+                  </div><!--./form-group-->
+                  <div class="form-group">
+                     <label for="telephone" class="label">phone</label>
+                     <input type="tel" id="telephone" class="phone-number" placeholder="Enter Your Phone Number"  autocomplete="off" required name="phone">
+                  </div><!--./form-group-->
+                  <div class="form-group">
+                     <label for="password" class="label">password</label>
+                     <input type="password" id="password" class="password-field" placeholder="Enter Your Password"  required name="password">
+                  </div><!--./form-group-->
+
+                  <div class="form-group">
+                     <label for="confirm-pass" class="label">confirm password</label>
+                     <input type="password" id="confirm-pass" class="user-name" placeholder="Confirm Your Password"  required name="confirm">
+                  </div>
+                                 {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}" style="color: brown;" >{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+                   <div class="form-group">
+                       <label for="regions" class="label" >Region (Optional)</label>
+                      <select name="regions" id="regions"> 
+                        <option value="homs">Homs</option>
+                        <option value="damascus">Damascus</option>
+                        <option value="aleppo">Aleppo</option>
+                        <option value="hama">Hama</option>
+                      </select>
+                  </div>.
+                  
+                  <div class="form-actions">
+                    <!-- <input type="submit" value="create account"> -->
+                    <button type="submit" class="signup-btn">create account</button> 
+                  </div>
+                </form>
+
+                  <div class="login-section">
+                    <p class="login-desc">Already have an account?
+                     <a href="login">Login here.</a>
+                    </p>
+                  </div>
+
+            </main>
+        </div><!--./content-container-->
+    </div><!--./container-->
+    <script src="js/signup.js"></script>
+</body>
+</html>

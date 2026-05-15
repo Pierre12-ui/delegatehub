@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Varela+Round&display=swap" rel="stylesheet">
+    <!-- css files-->
+     <link rel="stylesheet" href="{% static 'assets/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/adminDashboard.css' %}"> 
+    <title>DelegateHub - Delegate Management </title>
+</head>
+    <form method="POST">
+        {% csrf_token %}
+    <div class="container">
+        {% include 'parts/left_side.html' %}
+            <div class="right-side">
+               <header class="logo-header">
+                    <div class="logo">
+                        <i class="icon fa fa-briefcase " ></i>
+                        <h2 class="login-title">DelegateHub</h2>
+                    </div><!--./logo-->
+                    <div class="admin-name">Admin name</div>
+                </header>
+                <span class="hr-line"></span>
+                <div class="right-side-content">
+                <h2 class="right-content-title">Admin Dashboard</h2>
+                <div class="btn-section">
+                    <button class="white-btn right-content-btn" name="add_delegate" value="add"><i class="icon fas fa-plus"></i>Add New Delegate</button>
+                    <button class="right-content-btn"><i class="icon fas fa-plus"></i>Create New Task</button>
+                </div><!--./btn-section-->
+                <div class="general-statistics">
+                    <div class="general-statistics-item">
+                        <p>Total Delegates<i class="icon fas fa-user-friends"></i></p>
+                        <h2>{{total_delegates}}</h2>
+                        <p>Currently active in the system.</p>
+                    </div><!--./total-delegates-->
+                    <div class="general-statistics-item">
+                        <p>Daily Visits<i class="icon far fa-calendar-check"></i></p>
+                        <h2>0</h2>
+                        <p>Visits completed today.</p>
+                    </div><!--./total-delegates-->
+                    <div class="general-statistics-item">
+                        <p>Completed Tasks<i class="icon fas fa-tasks"></i></p>
+                        <h2>92</h2>
+                        <p>Tasks finalized this week.</p>
+                    </div><!--./total-delegates-->
+                    <div class="general-statistics-item">
+                        <p>Net Income<i class="icon fas fa-dollar-sign"></i></p>
+                        <h2>$87,500</h2>
+                        <p>Generated this month.</p>
+                    </div><!--./total-delegates-->
+                </div><!--./general-statistics-->
+                <div class="recent-activity">
+                   <h3>Recent Activity</h3>
+                   <p>Latest updates from the DelegateHub system.</p>
+                   <div class="activity-list">
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                       <div class="activity-item">Delegate John Doe completed Task #101 for client A. <span>5 mins ago.</span></div><!--./activity-item-->
+                       <span class="hr-line"></span>
+                   </div><!--./activity-list-->
+                </div><!--./recent-activity-->
+                </div><!--./right-side-content-->
+                <footer>&copy; 2026 DelegateHub. All rights reserved.</footer>
+            </div><!--./right-side-->
+    </div><!--./container-->
+    <script ></script>
+    </form>
+</body>
+</html>

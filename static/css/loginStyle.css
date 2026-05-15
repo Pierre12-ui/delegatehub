@@ -1,0 +1,321 @@
+ /* General Style */
+ :root{
+    --blue-color:#1b78fa;
+    --border-color:#ddd;
+    --bg-color: #f8f9fa;
+    --text-primary:#333333;
+    --shadow-effect:0 10px 40px rgba(0,0,0,0.1);
+    --text-secondary: #666666;
+    --text-light:#888888;
+
+ }
+ *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+ }
+ html{
+    font-size: 16px;
+ }
+ body{
+    font-family: 'Poppins','Segoe UI','Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1.25rem;
+ }
+ /* Container Style */
+ .container{
+    display: flex;
+    width: 100%;
+    max-width: 75rem;
+    background-color: white;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-effect);
+    overflow: hidden;
+    min-height: 40.625rem;
+ }
+ .left-content{
+    flex:1;
+    padding: 3.75rem;
+    display: flex;
+    flex-direction: column;
+    
+ }
+ /* Logo Style */
+ .logo-header{
+    margin-bottom: 1.25rem;
+ }
+ .logo{
+    display: flex;
+    align-items: center;
+    gap:0.625rem;
+    margin-bottom: 1.25rem;
+ }
+ .logo .icon{
+    background-color: var(--blue-color);
+    color: white;
+    width: 2.1875rem;
+    height: 2.1875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.3125rem;
+    font-size: 1.25rem;
+ }
+ .logo .login-title{
+    color: var(--blue-color);
+    font-size: 1.5rem;
+    font-weight: 600;
+ }
+ /* Welcome Section */
+ .left-content .welcome-message{
+    font-size: 1.5rem;
+    margin-bottom: 0.625rem;
+    font-weight: 600;
+ }
+.left-content .login-desc{
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+}
+/* Form Style */
+.login-form{
+    width: 100%;
+}
+.form-group{
+    margin-bottom: 1.875rem;
+}
+.left-content form .user-label,.left-content form .password-label{
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.left-content form .input-style ,
+.left-content form .password-style{
+    position: relative;
+    width: 100%; 
+    height: 35px;
+    margin-bottom: 30px;
+}
+.left-content form .input-style .icon,
+.left-content form .password-style .icon{
+    position: absolute;
+    left: 12px;
+    top:0;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:var(--text-light);
+    z-index:3;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    font-size: 16px;
+}
+.left-content form .input-style input,
+.left-content form .password-style input{
+    width: 100%;
+    height: 35px;
+    padding: 0 10px 0 35px ;
+    border: 1px solid var(--border-color);
+    outline: 0;
+    border-radius: 7px;
+    font-size: 15px ;
+    color: var(--text-primary);
+    background-color: white;
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    line-height: normal;
+    margin: 0;
+}
+.left-content form .input-style input::placeholder ,
+.left-content form .password-style input::placeholder {
+    padding-left: 0;
+    color: var(--text-light);
+}
+.left-content form .input-style input:focus ,
+.left-content form .password-style input:focus {
+   outline: none;
+   margin-bottom: 1.875rem;
+   padding-left: 35px ;
+}
+/* Role Section */
+.left-content .role-selection{
+    border: none;
+    margin-bottom: 3rem;
+    padding: 0;
+}
+.role-legend{
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    padding: 0;
+}
+.role-options{
+    display:flex;
+    gap:0.9375rem;
+}
+.role-radio{
+    display: none;
+}
+.left-content .role-selection .icon{
+    font-size: 1rem;
+    
+}
+.left-content .role-selection .role-label{
+    flex: 1;
+    padding: 1.125rem 0.9375rem;
+    border: 2px solid var(--border-color);
+    border-radius: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    outline: 0;
+    color: var(--text-secondary);
+}
+.left-content .role-selection .role-label:hover{
+    border-color: var(--blue-color);
+    color: var(--blue-color);
+}
+.left-content .role-selection .role-radio:checked + .role-label{
+    border-color: var(--blue-color);
+    color: var(--blue-color);
+}
+/* Form  Actions*/
+.form-actions{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 3.125rem;
+}
+/* .form-actions .forgot-password{
+    color: var(--blue-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-align: center;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+.form-actions .forgot-password:hover{
+    opacity: 0.8;
+} */
+
+.form-actions .login-btn{
+    width:100%;
+    font-size: 1rem;
+    padding: 0.875rem;
+    text-align: center;
+    font-weight: 600;
+    color:white;
+    background-color: var(--blue-color);
+    border: 0;
+    outline: 0;
+    border-radius: 0.4375rem;
+    cursor:pointer;
+    margin-bottom: 50px;
+    transition: all 0.3s ease;
+}
+.left-content .login-btn:hover{
+    opacity:0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+/* SignUp Section */
+.left-content .signup-section{
+    text-align: center;
+}
+.left-content .signup-section .signup-desc{
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+}
+.left-content .signup-section a{
+    text-decoration: none;
+    color: var(--blue-color);
+    font-weight: 500;
+    margin-left: 0.3125rem;
+    transition: opacity 0.3s;
+}
+.left-content .signup-section a:hover{
+    opacity: 0.8;
+}
+/* Right Section */
+ .right-content{
+    flex:1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+ }
+.right-content .image-container{
+    background-color: var(--blue-color);
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+.right-content .image-container img{
+    width: 90%;
+    height: 90%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 0.3125rem;
+}
+/* Responsine Design */
+@media  (max-width:992px) {
+    .container{
+        flex-direction: column;
+        max-width: 31.25rem;
+    }
+    .left-content{
+        padding: 2.5rem;
+    }
+    .right-content{
+        display: none;
+    }
+}
+@media (max-width:575px){
+    body{
+        padding: 0.625rem;
+    }
+    .container{
+        border-radius: 0.9375rem;
+    }
+    .left-content{
+        padding: 1.875rem;
+    }
+    .logo .icon{
+        width: 1.875rem;
+        height:1.875rem;
+        font-size: 1rem;
+    }
+    .login-title{
+        font-size: 1.25rem;
+    } 
+    .welcome-message{
+       font-size: 1.25rem; 
+    }
+    .login-desc{
+       font-size: 0.9375rem; 
+    }
+    .role-options{
+        flex-direction: column;
+    }
+}
